@@ -70,7 +70,7 @@ The cross-repo regression scenario needs an importable sentinel function in this
 - **FR-003**: The function MUST carry the doc comment `// HelloE2E202612161250224888 returns the sentinel string for the cross-repo spawn regression test.`, matching the style of its neighbours.
 - **FR-004**: The greeting package's test file MUST contain `TestHelloE2E202612161250224888`, following the neighbouring tests' shape: declare `const want = "e2e-cross-repo-spawn-20261216-125022-4888"`, compare the function's result against it, and call `t.Errorf` on a mismatch.
 - **FR-005**: The function name and string literal MUST be used verbatim as given, with no substitute name or value.
-- **FR-006**: No existing function or test may be modified, reordered or removed, and no files other than the greeting package's source and test files may change.
+- **FR-006**: No existing function or test may be modified, reordered or removed, and no files other than the greeting package's source and test files may change, apart from this spec file, which the pipeline's Specify stage commits at `specs/<issue>-<slug>/spec.md`.
 
 ### Key Entities *(if applicable)*
 
@@ -82,7 +82,7 @@ The cross-repo regression scenario needs an importable sentinel function in this
 
 - **SC-001**: `go test ./pkg/greeting/...` passes with the new test included.
 - **SC-002**: The function returns a string exactly equal to `e2e-cross-repo-spawn-20261216-125022-4888`.
-- **SC-003**: The diff touches exactly two files, and every line in it is an addition.
+- **SC-003**: The code diff touches exactly two files (`pkg/greeting/greeting.go` and `pkg/greeting/greeting_test.go`), and every line in it is an addition. The pipeline-committed spec file is the only other file in the PR.
 - **SC-004**: The change is merged to the default branch, so that `handarbeit/fabrik-test-alpha` can pin it and its build and final assertion can succeed.
 
 ## Assumptions
@@ -90,6 +90,7 @@ The cross-repo regression scenario needs an importable sentinel function in this
 - The package directory `pkg/greeting` and both files already exist, so no new files or packages are created.
 - The test follows the neighbouring tests' style, with the `want` constant and a `t.Errorf` mismatch check, and uses only the standard `testing` package.
 - Landing on the default branch happens through the normal pipeline PR, and alpha pins the resulting state.
+- The spec file at `specs/824-e2e-cross-repo-spawn-add/spec.md` is a pipeline artifact, as in earlier sentinel PRs, and is not counted against the "no other files" scope.
 
 ## Out of Scope *(optional)*
 
