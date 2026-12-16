@@ -465,3 +465,8 @@ func HelloE2E202611262103375137() string {
 func HelloE2E202611270131363503() string {
 	return "e2e-cross-repo-spawn-20261127-013136-3503"
 }
+
+// HelloE2E202612160601123138 returns the sentinel string for the cross-repo spawn regression test.
+func HelloE2E202612160601123138() string {
+	return "e2e-cross-repo-spawn-20261216-060112-3138"
+}
