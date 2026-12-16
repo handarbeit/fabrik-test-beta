@@ -669,3 +669,10 @@ func TestHelloE2E202612160601123138(t *testing.T) {
 		t.Errorf("HelloE2E202612160601123138() = %q; want %q", got, want)
 	}
 }
+
+func TestHelloE2E202612160904221248(t *testing.T) {
+	const want = "e2e-cross-repo-spawn-20261216-090422-1248"
+	if got := HelloE2E202612160904221248(); got != want {
+		t.Errorf("HelloE2E202612160904221248() = %q; want %q", got, want)
+	}
+}
